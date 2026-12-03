@@ -30,7 +30,7 @@ All notable changes to OverfitLab are documented here, following [Keep a Changel
 
 ## [1.0.0] - 2026-07-30
 
-Rewritten. Earlier releases were a validation package for tabular machine
+Rewritten. Earlier versions were a validation package for tabular machine
 learning, which assumed rows were independent of one another. That assumption
 does not hold for a price series, so the statistics, the interactive site and
 the documentation were all replaced rather than adapted.

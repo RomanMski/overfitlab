@@ -92,9 +92,8 @@ def probabilistic_sharpe_ratio(
         + ((kurtosis_ - 1.0) / 4.0) * observed_sharpe**2
     )
     if variance_term <= 0.0:
-        # The estimator's variance expression has gone non-positive, which
-        # happens for extreme skew and kurtosis combinations. Refusing is
-        # honest; returning a probability here would be invented.
+        # The variance expression is non-positive for some extreme skew and
+        # kurtosis combinations. No probability is defined there.
         return float("nan")
     numerator = (observed_sharpe - benchmark_sharpe) * sqrt(n_observations - 1.0)
     return float(norm.cdf(numerator / sqrt(variance_term)))

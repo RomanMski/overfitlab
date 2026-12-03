@@ -489,16 +489,14 @@ def path_stress(
     ``block_size = 1`` and recover as blocks lengthen. A result that survives
     the shuffle was never about timing.
 
-    This always permutes and takes no ``scheme``. It used to accept one, which
-    was a mistake. The whole interpretation offered here rests on the marginal
-    distribution being held fixed while the ordering varies, and the bootstrap
-    schemes do not hold it fixed, so a caller could ask for one and receive a
-    percentile, a p-value and a structure dependence that all read as though it
-    had. Nothing distinguished the two in the output. The bootstraps remain
-    exported as :func:`iid_bootstrap`, :func:`moving_block_bootstrap` and
-    :func:`stationary_bootstrap` for interval estimation, which is what they
-    are for, and :func:`generate_datasets` still takes a ``scheme`` because it
-    scores nothing and labels what it produced.
+    This always permutes and takes no ``scheme``. The percentile, the p-value
+    and the structure dependence are only meaningful when the marginal
+    distribution is held fixed while the ordering varies, and the bootstrap
+    schemes do not hold it fixed. The bootstraps are exported as
+    :func:`iid_bootstrap`, :func:`moving_block_bootstrap` and
+    :func:`stationary_bootstrap` for interval estimation, and
+    :func:`generate_datasets` takes a ``scheme`` because it scores nothing and
+    labels what it produced.
     """
 
     data = _as_returns(market_returns, name="market_returns")
@@ -669,11 +667,9 @@ def write_datasets(
     to the series it came from.
 
     Values are written with ``repr``, which is the shortest string that reads
-    back as the identical double. This matters more here than it looks. The
-    permutation preserves the multiset exactly, and the whole point of these
-    files is that a model runs on them, so rounding on the way out would break
-    the claim at the only place a user actually sees it. An earlier version
-    wrote ten significant figures and quietly lost the last few bits.
+    back as the identical double. The permutation preserves the multiset
+    exactly and a model runs on these files, so rounding on the way out would
+    break that property in the files themselves.
     """
 
     import csv

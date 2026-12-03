@@ -633,10 +633,8 @@ export type SelectionVerdict =
 /**
  * Combine the deflated Sharpe ratio and the overfitting probability.
  *
- * Pulled out of the component so it can be tested. It was previously inline
- * and compared the overfitting result object against a number rather than its
- * `pbo` field, which is always false, so a set of trials that passed both
- * checks was told its selection was unreliable.
+ * Kept outside the component so it can be tested. Takes the `pbo` value
+ * itself, not the result object it comes from.
  */
 export function selectionVerdict(deflated: number, pbo: number): SelectionVerdict {
   const survives = deflated >= 0.95;

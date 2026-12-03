@@ -2,10 +2,8 @@
 // Put the paper where the site can serve it.
 //
 // Only files under public/ are served, so the site needs a copy of the paper.
-// That copy used to be committed, and it drifted. The site was serving a build
-// from before the real data section existed while the tracked source had moved
-// on, and nothing noticed. So it is generated at build time instead and is not
-// in version control, which makes drift impossible rather than detectable.
+// The copy is made at build time and is not in version control, so it cannot
+// drift from paper/main.pdf.
 //
 // Runs automatically as the prebuild step. Node rather than Python so that a
 // plain npm build needs nothing extra.
