@@ -489,14 +489,11 @@ def path_stress(
     ``block_size = 1`` and recover as blocks lengthen. A result that survives
     the shuffle was never about timing.
 
-    This always permutes and takes no ``scheme``. The percentile, the p-value
-    and the structure dependence are only meaningful when the marginal
-    distribution is held fixed while the ordering varies, and the bootstrap
-    schemes do not hold it fixed. The bootstraps are exported as
-    :func:`iid_bootstrap`, :func:`moving_block_bootstrap` and
-    :func:`stationary_bootstrap` for interval estimation, and
-    :func:`generate_datasets` takes a ``scheme`` because it scores nothing and
-    labels what it produced.
+    This always permutes. The percentile, the p-value and the structure
+    dependence are only meaningful when the marginal distribution is held fixed
+    while the ordering varies, which a bootstrap does not do. The bootstraps
+    are exported as :func:`iid_bootstrap`, :func:`moving_block_bootstrap` and
+    :func:`stationary_bootstrap` for interval estimation.
     """
 
     data = _as_returns(market_returns, name="market_returns")

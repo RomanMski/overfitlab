@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "overfitlab"
 version = "1.0.0"
-description = "Measure how much of a backtest result came from searching rather than from skill."
+description = "Reruns a strategy on versions of a return series whose order has been shuffled in blocks, and tests whether the best of many tried variants could be luck."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
